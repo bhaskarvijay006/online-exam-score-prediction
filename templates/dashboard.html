@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard | Online Exam Score Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="shell">
+        <section class="intro">
+            <div>
+                <h1>Online Exam Score</h1>
+                <p class="summary">
+                    Check student details, estimate the expected score, and review recent predictions.
+                </p>
+            </div>
+            <div class="account-bar">
+                <span>{{ username }}</span>
+                <a href="{{ url_for('predict') }}">Prediction</a>
+                <a href="{{ url_for('history') }}">History</a>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+            <article class="stat-card">
+                <p class="label">Saved Checks</p>
+                <strong>{{ history|length }}</strong>
+                <span>Current session</span>
+            </article>
+            <article class="stat-card">
+                <p class="label">Forecast Range</p>
+                <strong>30</strong>
+                <span>Maximum days</span>
+            </article>
+            <article class="stat-card">
+                <p class="label">Model</p>
+                <strong>Ready</strong>
+                <span>Score prediction</span>
+            </article>
+        </section>
+
+        <section class="dashboard-grid">
+            <a class="dashboard-card" href="{{ url_for('predict') }}">
+                <p class="label">Start</p>
+                <h2>Open Prediction Page</h2>
+                <p class="muted">Enter student preparation details and generate the score forecast.</p>
+                <span class="card-action">Predict Score</span>
+            </a>
+
+            <a class="dashboard-card" href="{{ url_for('history') }}">
+                <p class="label">History</p>
+                <h2>{{ history|length }} Recent Checks</h2>
+                <p class="muted">Prediction history is saved for this login session.</p>
+                <span class="card-action">View History</span>
+            </a>
+        </section>
+    </main>
+</body>
+</html>

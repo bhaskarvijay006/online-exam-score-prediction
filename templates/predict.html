@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Prediction | Online Exam Score Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="shell">
+        <section class="intro">
+            <div>
+                <h1>Prediction</h1>
+                <p class="summary">
+                    Enter student preparation details to estimate score and daily progress.
+                </p>
+            </div>
+            <div class="account-bar">
+                <span>{{ username }}</span>
+                <a href="{{ url_for('index') }}">Home</a>
+                <a href="{{ url_for('history') }}">History</a>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            </div>
+        </section>
+
+        <section class="workspace">
+            <form method="post" class="prediction-form">
+                <div class="form-heading">
+                    <p class="label">Student Inputs</p>
+                    <h2>Preparation Details</h2>
+                </div>
+
+                {% for field in fields %}
+                    <label>
+                        <span>{{ field.replace("_", " ").title() }}</span>
+                        <input
+                            type="number"
+                            name="{{ field }}"
+                            value="{{ values[field] }}"
+                            min="{{ limits[field][0] }}"
+                            max="{{ limits[field][1] }}"
+                            step="0.1"
+                            required
+                        >
+                    </label>
+                {% endfor %}
+
+                <label>
+                    <span>Predict Days</span>
+                    <input
+                        type="number"
+                        name="day_count"
+                        value="{{ day_count }}"
+                        min="1"
+                        max="30"
+                        step="1"
+                        required
+                    >
+                </label>
+
+                <button type="submit">Predict Score</button>
+            </form>
+
+            <aside class="result-panel">
+                {% if error %}
+                    <div class="alert">{{ error }}</div>
+                {% endif %}
+
+                {% if result %}
+                    <p class="label">Predicted Score</p>
+                    <div class="score">{{ result.score }}</div>
+                    <p class="grade">Grade: {{ result.grade }}</p>
+                    <ul>
+                        {% for item in result.advice %}
+                            <li>{{ item }}</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="label">Prediction Output</p>
+                    <div class="empty-score">--</div>
+                    <p class="muted">Submit the form to view score, grade, and advice.</p>
+                {% endif %}
+            </aside>
+        </section>
+
+        {% if result and result.daily_predictions %}
+            <section class="forecast-panel">
+                <div class="section-heading">
+                    <div>
+                        <p class="label">Daily Forecast</p>
+                        <h2>{{ result.daily_predictions|length }} Day Result</h2>
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Day</th>
+                                <th>Score</th>
+                                <th>Grade</th>
+                                <th>Study</th>
+                                <th>Attendance</th>
+                                <th>Assignments</th>
+                                <th>Mock Test</th>
+                                <th>Stress</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in result.daily_predictions %}
+                                <tr>
+                                    <td>{{ item.day }}</td>
+                                    <td>{{ item.score }}</td>
+                                    <td>{{ item.grade }}</td>
+                                    <td>{{ item.study_hours }}</td>
+                                    <td>{{ item.attendance }}</td>
+                                    <td>{{ item.assignments_completed }}</td>
+                                    <td>{{ item.mock_test_score }}</td>
+                                    <td>{{ item.stress_level }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        {% endif %}
+
+        {% if history %}
+            <section class="history-panel">
+                <div class="section-heading">
+                    <div>
+                        <p class="label">Prediction History</p>
+                        <h2>Recent Checks</h2>
+                    </div>
+                    <a class="secondary-link" href="{{ url_for('history') }}">Open History</a>
+                </div>
+
+                <div class="history-grid">
+                    {% for item in history %}
+                        <article class="history-card">
+                            <div>
+                                <p class="label">{{ item.day_count }} Day Plan</p>
+                                <strong>{{ item.score }}</strong>
+                                <span>Grade {{ item.grade }}</span>
+                            </div>
+                            <dl>
+                                <div>
+                                    <dt>Study</dt>
+                                    <dd>{{ item.study_hours }}</dd>
+                                </div>
+                                <div>
+                                    <dt>Attendance</dt>
+                                    <dd>{{ item.attendance }}</dd>
+                                </div>
+                                <div>
+                                    <dt>Mock</dt>
+                                    <dd>{{ item.mock_test_score }}</dd>
+                                </div>
+                                <div>
+                                    <dt>Stress</dt>
+                                    <dd>{{ item.stress_level }}</dd>
+                                </div>
+                            </dl>
+                        </article>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+    </main>
+</body>
+</html>

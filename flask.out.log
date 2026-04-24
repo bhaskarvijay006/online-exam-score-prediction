@@ -1,0 +1,4 @@
+Endpoint  Methods    Rule                   
+--------  ---------  -----------------------
+index     GET, POST  /                      
+static    GET        /static/<path:filename>

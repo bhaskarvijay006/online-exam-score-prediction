@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>History | Online Exam Score Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="shell">
+        <section class="intro">
+            <div>
+                <h1>History</h1>
+                <p class="summary">
+                    Review recent score predictions saved during this login session.
+                </p>
+            </div>
+            <div class="account-bar">
+                <span>{{ username }}</span>
+                <a href="{{ url_for('index') }}">Home</a>
+                <a href="{{ url_for('predict') }}">Prediction</a>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            </div>
+        </section>
+
+        <section class="history-panel">
+            <div class="section-heading">
+                <div>
+                    <p class="label">Prediction History</p>
+                    <h2>{{ history|length }} Recent Checks</h2>
+                </div>
+                {% if history %}
+                    <form method="post" action="{{ url_for('clear_history') }}">
+                        <button type="submit" class="secondary-button">Clear History</button>
+                    </form>
+                {% endif %}
+            </div>
+
+            {% if history %}
+                <div class="history-grid">
+                    {% for item in history %}
+                        <article class="history-card">
+                            <div>
+                                <p class="label">{{ item.day_count }} Day Plan</p>
+                                <strong>{{ item.score }}</strong>
+                                <span>Grade {{ item.grade }}</span>
+                            </div>
+                            <dl>
+                                <div>
+                                    <dt>Study</dt>
+                                    <dd>{{ item.study_hours }}</dd>
+                                </div>
+                                <div>
+                                    <dt>Attendance</dt>
+                                    <dd>{{ item.attendance }}</dd>
+                                </div>
+                                <div>
+                                    <dt>Mock</dt>
+                                    <dd>{{ item.mock_test_score }}</dd>
+                                </div>
+                                <div>
+                                    <dt>Stress</dt>
+                                    <dd>{{ item.stress_level }}</dd>
+                                </div>
+                            </dl>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-panel">
+                    <p class="label">No History</p>
+                    <h2>No predictions saved yet</h2>
+                    <p class="muted">Open the prediction page and submit the form to create history.</p>
+                    <a class="primary-link" href="{{ url_for('predict') }}">Open Prediction</a>
+                </div>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>
